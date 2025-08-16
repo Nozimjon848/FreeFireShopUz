@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UZB - shop</title>
+  <meta name="description"
+    content="Free Fire uchun donat (diamonds/top-up). Tez, ishonchli va qulay. Telegram orqali buyurtma." />
+  <style>
+    :root {
+      --blue: #1573ff;
+      /* ko'k */
+      --blue-600: #115ed1;
+      --blue-700: #0e4ba7;
+      --black: #0b0f14;
+      --gray-900: #0d1117;
+      --gray-800: #111827;
+      --gray-700: #1f2937;
+      --gray-600: #374151;
+      --white: #ffffff;
+      --muted: #94a3b8;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --radius: 18px;
+      --shadow: 0 8px 28px rgba(0, 0, 0, .25);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, var(--black), var(--gray-900));
+      color: var(--white);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: saturate(150%) blur(8px);
+      background: rgba(10, 14, 20, .6);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      z-index: 20
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), #40a9ff);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(21, 115, 255, .45)
+    }
+
+    .logo span {
+      font-weight: 800
+    }
+
+    .title {
+      font-weight: 800;
+      letter-spacing: .3px
+    }
+
+    .cta {
+      display: flex;
+      gap: 10px
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s transform, .2s background, .2s box-shadow;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .btn:active {
+      transform: translateY(1px)
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-700));
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(21, 115, 255, .35)
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05)
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: var(--white)
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 26px;
+      align-items: center;
+      padding: 28px 0
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow)
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(21, 115, 255, .15);
+      color: #dbeafe;
+      border: 1px solid rgba(59, 130, 246, .35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .3px
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(26px, 5vw, 40px)
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      line-height: 1.6
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr)
+    }
+
+    @media (max-width:920px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media (max-width:580px) {
+      .grid-3 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .chip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #e2e8f0
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 800
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, .08);
+      margin: 14px 0
+    }
+
+    .packs .card {
+      cursor: pointer;
+      transition: .16s transform, .16s box-shadow, .16s border-color
+    }
+
+    .packs .card:hover {
+      transform: translateY(-2px)
+    }
+
+    .packs .card.active {
+      border-color: rgba(21, 115, 255, .7);
+      box-shadow: 0 8px 30px rgba(21, 115, 255, .25)
+    }
+
+    .form label {
+      display: block;
+      color: #cbd5e1;
+      margin: 8px 0 6px;
+      font-size: 14px
+    }
+
+    .input,
+    select {
+      width: 100%;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: var(--white);
+      padding: 12px 14px;
+      border-radius: 12px;
+      outline: none
+    }
+
+    .input:focus,
+    select:focus {
+      border-color: var(--blue)
+    }
+
+    .summary {
+      display: grid;
+      gap: 8px;
+      color: #e5e7eb
+    }
+
+    .summary span {
+      display: flex;
+      justify-content: space-between
+    }
+
+    .footer {
+      margin-top: 42px;
+      padding: 18px;
+      text-align: center;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .accent {
+      color: #93c5fd
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px
+    }
+
+    .badge {
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: #cbd5e1;
+      font-size: 12px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b1220;
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: #e5e7eb;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 99
+    }
+/* 📲 Telefon uchun gorizontal skroll */
+@media (max-width: 480px) {
+  .grid-3 {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .grid-3 .card {
+    flex: 0 0 80%; /* Har bir karta ekranning 80% qismi */
+    scroll-snap-align: start;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"><span>⚡</span></div>
+        <div>
+          <div class="title">FF Donat</div>
+          <small class="muted">Tez • Ishonchli • Qulay</small>
+        </div>
+      </div>
+      <div class="cta">
+        <button class="btn btn-ghost" id="btn-how">Qanday ishlaydi?</button>
+        <button class="btn btn-primary" id="btn-order-top">Buyurtma berish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="tag">Free Fire Diamonds Top-Up</span>
+        <h1>Tez va Halol <span class="accent">Professional Donat Xizmati</span></h1>
+        <p class="subtitle">
+          Player ID kiriting, paketni tanlang va <b>Telegram</b> orqali buyurtma bering.<br>
+          ⏰ 24/7 qo‘llab-quvvatlash &nbsp; | &nbsp; 💳 To‘lov: Karta, Click, Payme
+        </p>
+
+        <div class="badge-row">
+          <span class="badge">⚡ Tezkor buyurtma</span>
+          <span class="badge">🛡️ Ishonchli sotuvchi</span>
+          <span class="badge">💬 Uzbekcha yordam</span>
+        </div>
+        <div style="margin-top:18px">
+          <button class="btn btn-primary" id="btn-scroll-packs">Paketlarni ko'rish</button>
+          <button class="btn btn-ghost" id="btn-contact">Admin bilan aloqa</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chip">Yangilik</div>
+        <h3 style="margin:0 0 8px">Chegirmalar</h3>
+        <p class="muted" style="margin:0 0 12px">Yirik buyurtmalarga bonuslar va promo-kodlar mavjud.</p>
+        <ul style="margin:0 0 8px 18px;line-height:1.8">
+          <li>💎 310 (+249) bonus</li>
+          <li>💎 520 (+416) bonus</li>
+          <li>💎 6160 (+4760) bonus</li>
+        </ul>
+        <small class="muted">Narxlar bozordagi kursga qarab o'zgarishi mumkin.</small>
+      </div>
+    </section>
+
+    <section id="packs" class="packs">
+      <h2 style="margin:8px 0 14px">Paketlar</h2>
+      <div class="grid grid-3">
+        <!-- Paket kartalari -->
+        <div class="card pack" data-name="100 Diamonds" data-amount="100" data-price="15000">
+          <div class="chip">Ommabop</div>
+          <div class="price">105 +(80) 💎</div>
+          <div class="muted">~ 13 000 so'm</div>
+          <div class="divider"></div>
+          <div class="muted">Bosish orqali tanlang</div>
+        </div>
+        <div class="card pack" data-name="310 +10" data-amount="320" data-price="45000">
+          <div class="chip">Bonus</div>
+          <div class="price">200 + (80) 💎</div>
+          <div class="muted">~ 26 000 so'm</div>
+          <div class="divider"></div>
+          <div class="muted">Ko'p sotilgan</div>
+        </div>
+        <div class="card pack" data-name="520 +25" data-amount="545" data-price="75000">
+          <div class="chip">Tavsiya</div>
+          <div class="price">310 + (249)💎</div>
+          <div class="muted">~ 40 000 so'm</div>
+          <div class="divider"></div>
+          <div class="muted">Eng yaxshi qiymat</div>
+        </div>
+        <div class="card pack" data-name="1080 +70" data-amount="1150" data-price="150000">
+          <div class="price">520 + (416) 💎</div>
+          <div class="muted">~ 60 000 so'm</div>
+          <div class="divider"></div>
+          <div class="muted">Katta to'plam</div>
+        </div>
+        <div class="card pack" data-name="2180 +160" data-amount="2340" data-price="300000">
+          <div class="price">1060 + (848)💎 </div>
+          <div class="muted">~ 125 000 so'm</div>
+          <div class="divider"></div>
+          <div class="muted">Pro o'yinchilar uchun</div>
+        </div>
+        <div class="card pack custom">
+          <div class="price">Custom 💎</div>
+          <div class="muted">Istalgan miqdor</div>
+          <div class="divider"></div>
+          <label class="muted" for="customDiamonds">Necha diamond?</label>
+          <input id="customDiamonds" class="input" type="number" min="50" step="10" placeholder="Masalan: 700" />
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:24px">
+      <h2 style="margin:8px 0 14px">Ma'lumotlar</h2>
+      <div class="grid grid-2 form">
+        <div class="card">
+          <label for="uid">Player ID (UID) *</label>
+          <input class="input" id="uid" placeholder="Masalan: 1234567890" />
+          <label for="nick">Nickname</label>
+          <input class="input" id="nick" placeholder="(ixtiyoriy)" />
+          <label for="pay">To'lov usuli *</label>
+          <select id="pay">
+            <option value="Karta">Karta (UZCARD/HUMO) </option>
+            <option value="Click">Click</option>
+            <option value="Payme">Payme</option>
+            <option value="Cypto">Cypto</option>
+          </select>
+          <label for="contact">Aloqa *</label>
+          <input class="input" id="contact" placeholder="Telegram @user yoki telefon" />
+        </div>
+        <div class="card">
+          <div class="summary" id="summary">
+            <span><b>Paket</b><b id="sumPack">—</b></span>
+            <span><b>Diamonds</b><b id="sumDiamonds">0</b></span>
+            <span><b>Narx</b><b id="sumPrice">0 so'm</b></span>
+            <span><b>To'lov</b><b id="sumPay">—</b></span>
+          </div>
+          <div class="divider"></div>
+          <button class="btn btn-primary" id="btn-order">Telegramdan buyurtma</button>
+          <button class="btn btn-ghost" id="btn-copy">Ma'lumotni nusxalash</button>
+          <p class="muted" style="margin-top:10px">Tugmani bosgandan so'ng, Telegram chat ochiladi va ma'lumotlar
+            avtomatik yuboriladi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px">
+      <h3 style="margin:0 0 8px">Savollar bormi?</h3>
+      <p class="muted" style="margin:0">Admin: <a href="#" id="adminLink">@donateer</a> • Ish vaqti: 08:00–23:00 •
+        To'lovdan keyin 5–15 daqiqa ichida donat.</p>
+    </section>
+
+    <div class="footer">© <span id="year"></span> FF Donat • donateer tomonidan himoyalangan</div>
+  </main>
+
+  <div class="toast" id="toast">Nusxalandi ✅</div>
+
+  <script>
+    // ======= Sozlanmalar (o'zingizga moslang) =======
+    const TELEGRAM_USERNAME = "donateer"; // @sizning_username (botsiz)
+    const TELEGRAM_IS_BOT = false; // true bo'lsa bot chatga yuboradi, false bo'lsa odatiy userga DM
+    const PRICE_PER_DIAMOND = 100; // custom paket uchun taxminiy narx (so'm)
+
+    // Admin link 
+    const adminLink = document.getElementById('adminLink');
+    adminLink.textContent = `@${TELEGRAM_USERNAME}`;
+    adminLink.href = `https://t.me/${TELEGRAM_USERNAME}`;
+
+    // Yil
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Paket tanlash
+    const packs = [...document.querySelectorAll('.pack')];
+    const customInput = document.getElementById('customDiamonds');
+
+    let selected = { name: null, diamonds: 0, price: 0 };
+
+    function formatSoM(x) {
+      return new Intl.NumberFormat('uz-UZ').format(x) + ' so\'m';
+    }
+
+    function updateSummary() {
+      document.getElementById('sumPack').textContent = selected.name || '—';
+      document.getElementById('sumDiamonds').textContent = selected.diamonds;
+      document.getElementById('sumPrice').textContent = selected.price ? formatSoM(selected.price) : '0 so\'m';
+      const paySel = document.getElementById('pay').value;
+      document.getElementById('sumPay').textContent = paySel || '—';
+      // LocalStorage
+      localStorage.setItem('ff_pack', JSON.stringify(selected));
+      localStorage.setItem('ff_pay', paySel);
+    }
+
+    function setActive(card) {
+      packs.forEach(p => p.classList.remove('active'));
+      card.classList.add('active');
+    }
+
+    packs.forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.classList.contains('custom')) {
+          const d = Math.max(50, Number(customInput.value || 0));
+          const price = Math.round(d * PRICE_PER_DIAMOND);
+          selected = { name: `Custom ${d}`, diamonds: d, price };
+        } else {
+          selected = {
+            name: card.dataset.name,
+            diamonds: Number(card.dataset.amount),
+            price: Number(card.dataset.price)
+          };
+          setActive(card);
+        }
+        updateSummary();
+      });
+    });
+
+    customInput.addEventListener('input', () => {
+      const d = Math.max(0, Number(customInput.value || 0));
+      const price = Math.round(d * PRICE_PER_DIAMOND);
+      selected = { name: d ? `Custom ${d}` : 'Custom', diamonds: d, price };
+      updateSummary();
+    });
+
+    // Form maydonlari
+    const uid = document.getElementById('uid');
+    const nick = document.getElementById('nick');
+    const pay = document.getElementById('pay');
+    const contact = document.getElementById('contact');
+
+    // Oldingi qiymatlarni tiklash
+    const savedPack = localStorage.getItem('ff_pack');
+    if (savedPack) {
+      selected = JSON.parse(savedPack);
+      updateSummary();
+    }
+    const savedPay = localStorage.getItem('ff_pay');
+    if (savedPay) { pay.value = savedPay; updateSummary(); }
+    uid.value = localStorage.getItem('ff_uid') || '';
+    nick.value = localStorage.getItem('ff_nick') || '';
+    contact.value = localStorage.getItem('ff_contact') || '';
+
+    [uid, nick, contact].forEach(el => {
+      el.addEventListener('input', () => {
+        localStorage.setItem('ff_' + el.id, el.value);
+      })
+    })
+
+    function makeMessage() {
+      return (
+        `📌 *FF DONAT BUYURTMA*\n\n` +
+        `📦 *Paket:* ${selected.name || '-'}\n` +
+        `💎 *Diamonds:* ${selected.diamonds}\n` +
+        `💰 *Narx:* ${selected.price ? formatSoM(selected.price) : '-'}\n` +
+        `💳 *To'lov turi:* ${pay.value}\n` +
+        `🆔 *UID:* \`${uid.value}\`\n` +
+        `🎮 *Nickname:* ${nick.value || '-'}\n` +
+        `📱 *Aloqa:* ${contact.value}`
+      );
+    }
+
+
+    function validate() {
+      if (!uid.value || uid.value.length < 6) return [false, "Iltimos, Player ID (UID) ni to'g'ri kiriting."];
+      if (!selected.diamonds || !selected.price) return [false, "Iltimos, paket tanlang yoki custom miqdor kiriting."];
+      if (!contact.value) return [false, "Aloqa ma'lumotini kiriting (Telegram @user yoki telefon)."];
+      return [true, "OK"];
+    }
+
+    // Telegramga yuborish
+    function openTelegram() {
+      const [ok, msg] = validate();
+      if (!ok) { alert(msg); return; }
+      const text = encodeURIComponent(makeMessage());
+      const url = TELEGRAM_IS_BOT
+        ? `https://t.me/${TELEGRAM_USERNAME}?start=${text}`
+        : `https://t.me/${TELEGRAM_USERNAME}?text=${text}`;
+      window.open(url, '_blank');
+    }
+
+    document.getElementById('btn-order').addEventListener('click', openTelegram);
+    document.getElementById('btn-order-top').addEventListener('click', () => {
+      document.getElementById('uid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('btn-scroll-packs').addEventListener('click', () => {
+      document.getElementById('packs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('btn-contact').addEventListener('click', () => {
+      window.open(`https://t.me/${TELEGRAM_USERNAME}`, '_blank');
+    });
+
+    // Qanday ishlaydi modal o'rniga oddiy alert
+    document.getElementById('btn-how').addEventListener('click', () => {
+      alert("1) UID kiriting. 2) Paket tanlang. 3) To'lov usulini ko'rsating. 4) 'Telegramdan buyurtma' tugmasini bosing va habarni yuboring. Admin tasdiqlaydi va donat qilinadi.");
+    });
+
+    // Nusxalash
+    const toast = document.getElementById('toast');
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const [ok, msg] = validate();
+      if (!ok) { alert(msg); return; }
+      try {
+        await navigator.clipboard.writeText(makeMessage());
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 1800);
+      } catch (e) {
+        alert('Nusxalab bo\'lmadi, brauzer ruxsatini tekshiring.');
+      }
+    });
+  </script>
+</body>
+
+</html>
